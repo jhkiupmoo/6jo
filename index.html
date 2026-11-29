@@ -254,6 +254,44 @@ html.motion .stage{padding-top:clamp(6px,1.6svh,16px)}
 }
 @media print{#bar{display:none}html{scroll-padding-top:0}}
 
+/* Soft boxes: rounded cards on the paper background, pill buttons, meaning-colored edges. */
+:root{--rad:clamp(16px,2.2vw,22px);--rad-sm:12px;--soft-shadow:0 1px 2px rgba(27,31,39,.04),0 6px 18px rgba(27,31,39,.045);--good:#2F7D55;--good-ink:#23643F;--bad:#C23A2B;--bad-ink:#A3271B}
+.chart,.inset,.topic-card,.signal,.survey-revisited,.proposal,main details{border-radius:var(--rad)}
+.chart,.inset,.topic-card,.signal{border-color:#DDD8CC;box-shadow:var(--soft-shadow)}
+.chart{padding:clamp(16px,2.6vw,26px)}
+.inset{padding:clamp(16px,2.6vw,24px)}
+.topic-card{padding:clamp(16px,2.4vw,22px) clamp(16px,2.4vw,24px)}
+.signal{padding:14px 18px;border-radius:var(--rad-sm)}
+.survey-revisited{padding:clamp(16px,2.6vw,24px)}
+.proposal{padding:clamp(16px,2.6vw,24px) clamp(18px,2.8vw,26px);box-shadow:inset 7px 0 0 var(--accent)}
+.stats div{border-radius:var(--rad-sm);padding:12px 16px;border-color:#DDD8CC}
+.report-figure .readout,.comparison li{border-radius:var(--rad-sm)}
+.report-figure .readout{padding:10px 14px}
+.comparison li{padding:10px 14px}
+.comparison .result-label{border-radius:999px;padding-inline:10px}
+main details{overflow:hidden;border-color:#DDD8CC;box-shadow:var(--soft-shadow)}
+main details summary{padding:12px 18px}
+main details>div{padding:12px 18px 16px}
+.matrix{border-collapse:separate;border-spacing:0}
+.matrix thead{background:transparent}
+.matrix thead th{background:var(--dark);color:var(--paper)}
+.matrix thead th:first-child{border-top-left-radius:10px}
+.matrix thead th:last-child{border-top-right-radius:10px}
+.switches button,.picker select{border-radius:999px;border:1.5px solid #8F897D;padding-inline:16px}
+.picker select{padding-right:34px}
+.switches button[aria-pressed=true]{border-color:var(--accent)}
+.region-row{border-radius:10px}
+.sources li:target{border-radius:8px}
+.hero .read-on,.hero .skip-intro{border-radius:999px;padding-inline:18px}
+#bar #order-menu nav{border-radius:16px}
+#bar #order-menu nav a{border-radius:10px}
+/* Overseas cases: green = 연결 가능성, red = 걸림돌 (same edge treatment as the cards in the reference) */
+#cases .topic-card[data-tone]{box-shadow:inset 7px 0 0 var(--edge),var(--soft-shadow);padding-left:clamp(22px,3vw,30px)}
+#cases .topic-card[data-tone=good]{--edge:var(--good);--tag:var(--good-ink)}
+#cases .topic-card[data-tone=bad]{--edge:var(--bad);--tag:var(--bad-ink)}
+#cases .case-tag{margin:0 0 4px;color:var(--tag);font-size:.86rem;font-weight:700}
+@media print{.chart,.inset,.topic-card,.signal,main details{box-shadow:none}}
+
 </style>
 <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
 </head>
@@ -349,7 +387,7 @@ html.motion .stage{padding-top:clamp(6px,1.6svh,16px)}
     <p class="fine stats-note">★는 팀이 가장 중요하게 본 기준입니다. 재생에너지·전력반도체는 반도체와 직접 이어진다는 근거가 강했지만, 이 연구에선 다른 산업도 함께 쓸 수 있는 에너지 기반으로 봤습니다.<a class="ref" href="#source-3" aria-label="출처 3">[3]</a></p>
   </div></details>
 </section>
-<section id="cases" data-slide-no="9" aria-labelledby="cases-h"><h2 id="cases-h">스마트팜과 해외 사례</h2><p>스마트팜에 쓰는 센서와 조명은 반도체 기술을 활용할 수 있는 접점입니다. 아래 해외 사례는 연결 가능성과 걸림돌을 보여 줄 뿐, 광주와 전남에서 같은 효과가 생긴다는 증거는 아닙니다.<a class="ref" href="#source-3" aria-label="출처 3">[3]</a></p><div class="topic-grid"><div class="topic-card"><h3>구마모토 (물 협력)</h3><p>반도체 회사가 지역 벼농사를 지원해 지하수를 보충하는 사례입니다.<a class="ref" href="#source-3" aria-label="출처 3">[3]</a></p></div><div class="topic-card"><h3>구마모토 (공급망)</h3><p>공급망 투자 중 현지 기업 몫은 약 15%였습니다. 공장이 와도 지역 기업에 효과가 저절로 돌아가지는 않습니다.<a class="ref" href="#source-3" aria-label="출처 3">[3]</a></p></div><div class="topic-card"><h3>네덜란드 (원예 기술)</h3><p>브레인포트는 LED 조명 같은 첨단 기술이 원예에 쓰이는 사례를 소개합니다.<a class="ref" href="#source-3" aria-label="출처 3">[3]</a></p></div><div class="topic-card"><h3>대만 (용수 부족)</h3><p>가뭄 때 가정과 공장에 공급할 물을 확보하는 과정에서 농업용수가 제한됐습니다.<a class="ref" href="#source-3" aria-label="출처 3">[3]</a></p></div></div></section>
+<section id="cases" data-slide-no="9" aria-labelledby="cases-h"><h2 id="cases-h">스마트팜과 해외 사례</h2><p>스마트팜에 쓰는 센서와 조명은 반도체 기술을 활용할 수 있는 접점입니다. 아래 해외 사례는 연결 가능성과 걸림돌을 보여 줄 뿐, 광주와 전남에서 같은 효과가 생긴다는 증거는 아닙니다.<a class="ref" href="#source-3" aria-label="출처 3">[3]</a></p><div class="topic-grid"><div class="topic-card" data-tone="good"><p class="case-tag">연결 가능성</p><h3>구마모토 (물 협력)</h3><p>반도체 회사가 지역 벼농사를 지원해 지하수를 보충하는 사례입니다.<a class="ref" href="#source-3" aria-label="출처 3">[3]</a></p></div><div class="topic-card" data-tone="bad"><p class="case-tag">걸림돌</p><h3>구마모토 (공급망)</h3><p>공급망 투자 중 현지 기업 몫은 약 15%였습니다. 공장이 와도 지역 기업에 효과가 저절로 돌아가지는 않습니다.<a class="ref" href="#source-3" aria-label="출처 3">[3]</a></p></div><div class="topic-card" data-tone="good"><p class="case-tag">연결 가능성</p><h3>네덜란드 (원예 기술)</h3><p>브레인포트는 LED 조명 같은 첨단 기술이 원예에 쓰이는 사례를 소개합니다.<a class="ref" href="#source-3" aria-label="출처 3">[3]</a></p></div><div class="topic-card" data-tone="bad"><p class="case-tag">걸림돌</p><h3>대만 (용수 부족)</h3><p>가뭄 때 가정과 공장에 공급할 물을 확보하는 과정에서 농업용수가 제한됐습니다.<a class="ref" href="#source-3" aria-label="출처 3">[3]</a></p></div></div></section>
 <section id="university" data-slide-no="10" aria-labelledby="university-h"><h2 id="university-h">순천대의 역할</h2><p>순천대의 AI중심대학과 스마트농업 AX대학원 과정에서는 센서, 데이터 분석, 자동 제어, 에너지 관리, 현장 운영에 필요한 역량을 배울 수 있습니다. 6조가 확인한 교육 과정에는 반도체 기업과 직접 연결되는 공동 실증 과정은 없었습니다.<a class="ref" href="#source-3" aria-label="출처 3">[3]</a></p><div class="survey-revisited" id="survey" aria-labelledby="survey-h"><h3 id="survey-h">순천대생 설문</h3><p>순천대 1학년 13명에게 물었습니다. 두 숫자는 같은 질문을 반복한 결과가 아니라, 서로 다른 문항에서 나온 답입니다.<a class="ref" href="#source-4" aria-label="출처 4">[4]</a></p>
   <div class="flips" id="survey-values" aria-live="polite"><div class="signal"><strong>4명 / 13명</strong><span>스마트팜이 가장 성장할 것 같다고 선택<small>후보 중 가장 많은 응답</small></span></div><div class="signal"><strong>2명 / 13명</strong><span>스마트팜을 자기 진로로 생각한다고 응답<small>‘어느 정도 있다’와 ‘매우 있다’ 합계</small></span></div></div>
   <p class="fine muted">응답자는 모두 1학년이고 13명뿐입니다. 순천대생이나 지역 청년 전체의 의견으로 볼 수 없습니다.</p>
